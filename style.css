@@ -1,0 +1,245 @@
+:root{
+  --bg: #fff4f8;
+  --pink1: #ff7fb2;
+  --pink2: #ffd1e3;
+  --text: #1f1f1f;
+}
+
+*{ box-sizing: border-box; }
+
+body{
+  margin:0;
+  min-height:100vh;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  background:
+    radial-gradient(900px 500px at 20% 0%, #ffe1ec 0%, transparent 60%),
+    radial-gradient(700px 500px at 90% 20%, #ffeaf2 0%, transparent 55%),
+    var(--bg);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.wrap{
+  text-align:center;
+  padding: 24px;
+}
+
+h1{
+  margin: 0 0 6px;
+  font-size: 2rem;
+}
+
+.subtitle{
+  margin: 0 0 16px;
+  color: rgba(31,31,31,.65);
+}
+
+.counter{
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+.arena{
+  display:flex;
+  justify-content:center;
+  margin: 20px 0;
+}
+
+.avatar{
+  width: 160px;
+  height: 160px;
+  border-radius: 32px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size: 4rem;
+  background: linear-gradient(180deg, var(--pink2), #fff);
+  border: 2px solid rgba(255, 127, 178, .6);
+  box-shadow: 0 20px 50px rgba(255,127,178,.25);
+  cursor: pointer;
+  user-select: none;
+  transition: transform .08s ease;
+}
+
+.avatar:active{
+  transform: scale(.95);
+}
+
+.avatar.hit{
+  animation: shake .25s ease;
+}
+
+@keyframes shake{
+  0%{ transform: translateX(0); }
+  25%{ transform: translateX(-6px); }
+  50%{ transform: translateX(6px); }
+  75%{ transform: translateX(-4px); }
+  100%{ transform: translateX(0); }
+}
+
+.heart{
+  position:absolute;
+  font-size: 1.2rem;
+  animation: floatUp .9s ease forwards;
+  pointer-events:none;
+}
+
+@keyframes floatUp{
+  from{
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to{
+    opacity: 0;
+    transform: translateY(-60px) scale(1.4);
+  }
+}
+
+.hint{
+  color: rgba(31,31,31,.55);
+  font-size: .9rem;
+}
+
+/* --- SaaS 3-paragraph accordion --- */
+.saas-accordion{
+  width: 100%;
+  max-width: 900px;
+  margin: 22px auto;
+}
+
+.saas-acc-header{
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.saas-acc-badge{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.72);
+  border: 1px solid rgba(255, 190, 215, .55);
+  box-shadow: 0 10px 24px rgba(0,0,0,.06);
+  color: rgba(31,31,31,.72);
+  font-size: .9rem;
+  margin-bottom: 10px;
+}
+
+.saas-acc-title{
+  margin: 0 0 6px;
+  font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+  letter-spacing: -0.02em;
+}
+
+.saas-acc-subtitle{
+  margin: 0;
+  color: rgba(31,31,31,.60);
+}
+
+.saas-acc-list{
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 22px;
+  background: rgba(255,255,255,.55);
+  border: 1px solid rgba(255, 190, 215, .45);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 22px 70px rgba(10,10,10,.08);
+}
+
+/* Item card */
+.saas-acc-item{
+  border-radius: 18px;
+  border: 1px solid rgba(255, 190, 215, .65);
+  background: linear-gradient(180deg, rgba(255,255,255,.90), rgba(255,240,246,.70));
+  box-shadow: 0 10px 26px rgba(0,0,0,.06);
+  overflow: hidden;
+  transition: transform .12s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+.saas-acc-item:hover{
+  transform: translateY(-1px);
+  box-shadow: 0 18px 40px rgba(0,0,0,.08);
+}
+
+/* Button row */
+.saas-acc-btn{
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 14px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.saas-acc-icon{
+  width: 36px;
+  height: 36px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, rgba(255,127,178,.90), rgba(255,183,210,.85));
+  border: 1px solid rgba(255,255,255,.55);
+  color: white;
+  box-shadow: 0 12px 30px rgba(255,127,178,.18);
+  flex: 0 0 auto;
+  font-size: 1.05rem;
+}
+
+.saas-acc-btnText{
+  display: grid;
+  gap: 2px;
+  flex: 1;
+}
+
+.saas-acc-heading{
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.saas-acc-meta{
+  color: rgba(31,31,31,.55);
+  font-size: .88rem;
+}
+
+.saas-acc-chevron{
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: rgba(255,255,255,.78);
+  border: 1px solid rgba(255, 190, 215, .55);
+  color: rgba(31,31,31,.65);
+  transition: transform .18s ease;
+}
+
+/* Content panel */
+.saas-acc-content{
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .26s ease;
+}
+
+.saas-acc-inner{
+  padding: 0 16px 16px 62px;
+  color: rgba(31,31,31,.62);
+  line-height: 1.6;
+  font-size: .98rem;
+}
+
+/* Expanded state */
+.saas-acc-item[aria-expanded="true"]{
+  border-color: rgba(255, 127, 178, .55);
+  background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,240,246,.78));
+}
+
+.saas-acc-item[aria-expanded="true"] .saas-acc-chevron{
+  transform: rotate(180deg);
+}
